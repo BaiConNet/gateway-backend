@@ -1,0 +1,20 @@
+{
+    "GlobalConfiguration": {
+        "BaseUrl": "https://localhost:7104"
+    },
+    "Routes": [
+        {
+            "UpstreamPathTemplate": "/gateway/token", //path used by clients
+            "UpstreamHttpMethod": [ "POST" ],
+            "DownstreamPathTemplate": "/auth/token", //path of the microservice
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 5040
+                }
+
+            ]
+        }
+    ]
+}
